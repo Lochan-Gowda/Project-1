@@ -1,0 +1,34 @@
+package PageObjectModel;
+
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
+
+public class HomePage {
+
+    WebDriver driver;
+    public HomePage(WebDriver driver)
+    {
+        this.driver=driver;
+        PageFactory.initElements(driver,this);
+    }
+
+    @FindBy(xpath = "//a[text()='Update Contact Info']")
+    WebElement updateContactInfo;
+
+    @FindBy(xpath = "//a[text()='Request Loan']")
+    WebElement reuestLoan;
+
+    public void clickonUpdateContactInfo()
+    {
+        updateContactInfo.click();
+    }
+
+    public void clickonReuestLoan()
+    {
+        reuestLoan.click();
+    }
+
+}
